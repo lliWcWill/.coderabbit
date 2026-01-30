@@ -42,13 +42,15 @@ reviews:
 
   # All linting tools enabled by default — per-repo configs can disable what they don't need
   tools:
-    # JavaScript / TypeScript
-    biome:
-      enabled: true
+    # JavaScript / TypeScript: eslint as primary linter.
+    # Biome and oxc overlap with eslint — disable to avoid duplicate warnings.
+    # Per-repo configs can re-enable if a project uses biome.json or oxc locally.
     eslint:
       enabled: true
+    biome:
+      enabled: false
     oxc:
-      enabled: true
+      enabled: false
     # Python
     ruff:
       enabled: true
